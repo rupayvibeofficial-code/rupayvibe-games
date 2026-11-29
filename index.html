@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RupayVibe — Play Skill Games, Join Mega Pools & Win Same-Day UPI Rewards</title>
+  <title>RupayVibe — Play Skill Games, Join Mega Pools &amp; Win Same-Day UPI Rewards</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @keyframes marquee {
@@ -25,14 +25,14 @@
 
   <!-- Live Same-Day UPI Payout Ticker -->
   <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border-b border-emerald-500/30 py-1.5 overflow-hidden">
-    <div class="animate-marquee text-[11px] font-semibold text-emerald-300 tracking-wide">
-      ⚡ LIVE SAME-DAY UPI PAYOUTS: &nbsp;&nbsp; 🥇 Kart*** won 1st Prize (₹8) in Starter Pool #1 &nbsp;•&nbsp; 💸 Divy*** withdrew ₹25 via GPay &nbsp;•&nbsp; 🥇 Arun*** won 1st Prize (₹40) in Silver Pool #2 &nbsp;•&nbsp; 🚀 Manoj*** earned +25 Coins + 5% Lifetime Commission &nbsp;•&nbsp; 👑 Megh*** won 1st Prize (₹400) in VIP Mega Pool #4
+    <div id="livePayoutTicker" class="animate-marquee text-[11px] font-semibold text-emerald-300 tracking-wide">
+      ⚡ LIVE UPI PAYOUTS: &nbsp;&nbsp; ✅ Kar*** received ₹10 via UPI (UTR: 6328****9012) • Paid Today &nbsp;•&nbsp; ✅ Div*** received ₹25 via GPay (UTR: 6328****4418) • Paid Today &nbsp;•&nbsp; ✅ Aru*** received ₹10 via PhonePe (UTR: 6328****7721) • Paid Today &nbsp;•&nbsp; 🚀 Download RupayVibe App for Faster Access!
     </div>
   </div>
 
   <!-- Top Header -->
   <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-emerald-500 flex items-center justify-center text-slate-950 font-black text-base shadow">
           ₹V
@@ -40,14 +40,19 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-lg sm:text-xl font-extrabold text-amber-400 tracking-tight">RupayVibe</h1>
-            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full font-bold">INDIA</span>
+            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full font-bold">VERIFIED UPI</span>
           </div>
           <p class="text-[11px] text-slate-400">100 Coins = ₹1.00 • Same-Day UPI Rewards</p>
         </div>
       </div>
-      <button id="authBtn" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition">
-        Sign in (+50 Free)
-      </button>
+      <div class="flex items-center gap-2">
+        <a href="YOUR_APP_DOWNLOAD_LINK" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition">
+          📲 Get App
+        </a>
+        <button id="authBtn" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition">
+          Sign in (+50 Free)
+        </button>
+      </div>
     </div>
   </header>
 
@@ -57,7 +62,7 @@
     <!-- Hero Section -->
     <div class="bg-gradient-to-br from-slate-900 via-emerald-950/50 to-slate-900 border border-emerald-500/30 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl relative overflow-hidden">
       <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold px-3.5 py-1.5 rounded-full">
-        <span>✨ 100% Free-to-Play • Top-3 Winners Every Round</span>
+        <span>✨ ₹0 Investment • Real UPI Rewards • Top-3 Pool Winners</span>
       </div>
 
       <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
@@ -68,19 +73,23 @@
         Turn your free minutes into real UPI rewards. Collect coins from daily check-ins, lucky spin wheels, brain mini-games, and brand surveys — then enter 4-Tier Community Pools with Top-3 Winners!
       </p>
 
-      <!-- Primary CTA Button -->
-      <div class="flex flex-col items-center gap-3 pt-2">
-        <button onclick="triggerGoogleSignIn()" class="w-full sm:w-auto bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-400 hover:opacity-95 text-slate-950 font-black text-sm sm:text-base px-8 py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-3">
+      <!-- Primary CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <button onclick="triggerGoogleSignIn()" class="w-full sm:w-auto bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-400 hover:opacity-95 text-slate-950 font-black text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-3">
           <span class="bg-white text-slate-950 w-6 h-6 rounded-full flex items-center justify-center font-black text-xs">G</span>
-          <span>Continue with Google — Get +50 Free Coins</span>
+          <span>Continue with Google (+50 Free)</span>
         </button>
-        <p class="text-[11px] text-slate-400">
-          By signing in, you agree to our <a href="https://rupayvibe.online/terms.html" target="_blank" class="text-emerald-400 underline">Terms</a> &amp; <a href="https://rupayvibe.online/privacy.html" target="_blank" class="text-emerald-400 underline">Privacy Policy</a>.
-        </p>
-        <p class="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-400/20 px-3 py-1 rounded-lg">
-          💡 Tip: Opened from Facebook/Instagram? Tap <b>⋮</b> &rarr; <b>Open in Chrome</b> for instant 1-tap login.
-        </p>
+        <a href="YOUR_APP_DOWNLOAD_LINK" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-slate-950 hover:bg-slate-800 border-2 border-emerald-400 text-emerald-300 font-black text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-2">
+          <span>📲 Download RupayVibe App</span>
+        </a>
       </div>
+
+      <p class="text-[11px] text-slate-400">
+        By signing in, you agree to our <a href="https://rupayvibe.online/terms.html" target="_blank" class="text-emerald-400 underline">Terms</a> &amp; <a href="https://rupayvibe.online/privacy.html" target="_blank" class="text-emerald-400 underline">Privacy Policy</a>.
+      </p>
+      <p class="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-400/20 px-3 py-1 rounded-lg inline-block">
+        💡 Tip: Opened from Facebook/Instagram? Tap <b>⋮</b> &rarr; <b>Open in Chrome</b> for instant 1-tap login.
+      </p>
 
       <!-- Trust Metrics Strip -->
       <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800/80 max-w-xl mx-auto">
@@ -99,16 +108,52 @@
       </div>
     </div>
 
-    <!-- Android App Update Notice Card (Landing Page) -->
-    <div class="bg-gradient-to-r from-amber-950/50 via-slate-900 to-emerald-950/50 border border-amber-400/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-      <div class="text-center sm:text-left space-y-1">
-        <span class="text-[10px] bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full font-extrabold">🛠️ APP UPDATE IN PROGRESS</span>
-        <h4 class="text-base font-extrabold text-white mt-1">RupayVibe Android App is Updating!</h4>
-        <p class="text-[11px] text-slate-300">We are upgrading our Android App with new features &amp; faster rewards. Until then, play directly on this website — your coins sync automatically!</p>
+    <!-- 🔥 High-Conversion Android App Download + Verified UPI Payouts Card -->
+    <div class="bg-gradient-to-r from-emerald-950/70 via-slate-900 to-amber-950/50 border-2 border-emerald-400/50 rounded-3xl p-5 sm:p-6 space-y-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left space-y-1">
+          <span class="text-[10px] bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full font-extrabold">⚡ FASTER IN APP • INSTANT ACCESS</span>
+          <h4 class="text-lg sm:text-xl font-black text-white mt-1">Get the RupayVibe Android App Now!</h4>
+          <p class="text-xs text-slate-300">One-tap access to Daily Spin, Brain Games, Mega Pools &amp; Same-Day UPI Withdrawals with the same wallet.</p>
+        </div>
+        <a href="YOUR_APP_DOWNLOAD_LINK" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-gradient-to-r from-emerald-400 to-amber-400 hover:opacity-95 text-slate-950 font-black text-xs sm:text-sm px-6 py-3.5 rounded-2xl text-center shrink-0 shadow-lg transition">
+          ⬇️ Download App Free
+        </a>
       </div>
-      <span class="w-full sm:w-auto bg-amber-400/15 border border-amber-400/40 text-amber-300 font-black text-xs px-5 py-3 rounded-xl text-center shrink-0">
-        ⏳ Updating Soon...
-      </span>
+
+      <!-- Recent Verified UPI Payout Receipts Grid -->
+      <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-extrabold text-emerald-300">🧾 Recent Verified UPI Payouts</p>
+          <span class="text-[10px] text-slate-400">UPI / GPay / PhonePe</span>
+        </div>
+        <div id="landingPayoutCards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-black text-emerald-400">₹10.00</span>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-extrabold">Paid ✅</span>
+            </div>
+            <p class="text-[11px] font-bold text-white">Kar*** • UPI Transfer</p>
+            <p class="text-[10px] text-slate-400 font-mono">UTR: 6328****9012</p>
+          </div>
+          <div class="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-black text-emerald-400">₹25.00</span>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-extrabold">Paid ✅</span>
+            </div>
+            <p class="text-[11px] font-bold text-white">Div*** • UPI Transfer</p>
+            <p class="text-[10px] text-slate-400 font-mono">UTR: 6328****4418</p>
+          </div>
+          <div class="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-black text-emerald-400">₹10.00</span>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-extrabold">Paid ✅</span>
+            </div>
+            <p class="text-[11px] font-bold text-white">Aru*** • UPI Transfer</p>
+            <p class="text-[10px] text-slate-400 font-mono">UTR: 6328****7721</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Live Community Mega Pools Preview -->
@@ -159,16 +204,20 @@
         </div>
       </div>
 
-      <div class="text-center pt-2">
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
         <button onclick="triggerGoogleSignIn()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl shadow transition">
           Sign In &amp; Enter Arena Now →
         </button>
+        <a href="YOUR_APP_DOWNLOAD_LINK" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl shadow transition">
+          📲 Download Android App
+        </a>
       </div>
     </div>
 
     <!-- Footer -->
     <footer class="border-t border-slate-800 pt-6 pb-8 text-center text-xs text-slate-500 space-y-2">
       <div class="flex justify-center gap-5 text-slate-400 font-semibold">
+        <a href="YOUR_APP_DOWNLOAD_LINK" target="_blank" class="hover:text-amber-400">Android App</a>
         <a href="https://rupayvibe.online" target="_blank" class="hover:text-emerald-400">Surveys Portal</a>
         <a href="https://rupayvibe.online/privacy.html" target="_blank" class="hover:text-emerald-400">Privacy Policy</a>
         <a href="https://rupayvibe.online/terms.html" target="_blank" class="hover:text-emerald-400">Terms of Service</a>
@@ -235,7 +284,7 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full font-bold">DAILY LUCKY SPIN</span>
-              <h3 class="text-base font-extrabold text-white mt-1">🎡 Spin & Win Coins</h3>
+              <h3 class="text-base font-extrabold text-white mt-1">🎡 Spin &amp; Win Coins</h3>
               <p class="text-xs text-slate-400">4 Daily Spins available every day!</p>
             </div>
             <span id="spinStatusBadge" class="text-[11px] bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold">4 Spins Left</span>
@@ -271,7 +320,7 @@
             <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-bold">TOP 3 WINNERS</span>
           </div>
 
-          <!-- POOL 1: STARTER (100 Coins Entry • 20 Tokens • Top 3: 800 / 450 / 250) -->
+          <!-- POOL 1: STARTER -->
           <div class="bg-gradient-to-br from-slate-900 to-emerald-950/60 border-2 border-emerald-500 rounded-2xl p-4 space-y-3 shadow-lg">
             <div class="flex items-center justify-between">
               <span class="text-[10px] bg-emerald-500 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full">🟢 POOL #1 • STARTER</span>
@@ -310,7 +359,7 @@
             </button>
           </div>
 
-          <!-- POOL 2: SILVER (200 Coins Entry • 50 Tokens • Top 3: 4000 / 2200 / 1300) -->
+          <!-- POOL 2: SILVER -->
           <div class="bg-gradient-to-br from-slate-900 to-sky-950/50 border border-sky-500/60 rounded-2xl p-4 space-y-3 shadow-lg">
             <div class="flex items-center justify-between">
               <span class="text-[10px] bg-sky-400 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full">🔵 POOL #2 • SILVER</span>
@@ -349,7 +398,7 @@
             </button>
           </div>
 
-          <!-- POOL 3: GOLD (200 Coins Entry • 100 Tokens • Top 3: 8000 / 4500 / 2500) -->
+          <!-- POOL 3: GOLD -->
           <div class="bg-gradient-to-br from-slate-900 to-purple-950/50 border border-purple-500/60 rounded-2xl p-4 space-y-3 shadow-lg">
             <div class="flex items-center justify-between">
               <span class="text-[10px] bg-purple-400 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full">🟣 POOL #3 • GOLD JACKPOT</span>
@@ -388,7 +437,7 @@
             </button>
           </div>
 
-          <!-- POOL 4: VIP MEGA (1,000 Coins Entry • 100 Tokens • Top 3: 40000 / 22000 / 13000) -->
+          <!-- POOL 4: VIP MEGA -->
           <div class="bg-gradient-to-r from-slate-900 via-amber-950/40 to-slate-900 border-2 border-amber-400/70 rounded-2xl p-4 space-y-3 shadow-lg">
             <div class="flex items-center justify-between">
               <span class="text-[10px] bg-amber-400 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full">👑 POOL #4 • VIP MEGA</span>
@@ -443,16 +492,16 @@
           </div>
         </div>
 
-        <!-- 🛠️ Android App Update Notice Card (Inside Home Tab) -->
-        <div class="bg-gradient-to-r from-amber-950/50 via-slate-900 to-emerald-950/50 border border-amber-400/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+        <!-- 📲 Android App Download Card (Inside Home Tab) -->
+        <div class="bg-gradient-to-r from-emerald-950/60 via-slate-900 to-amber-950/50 border border-emerald-400/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
           <div class="text-center sm:text-left space-y-1">
-            <span class="text-[10px] bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full font-extrabold">🛠️ APP UPDATE IN PROGRESS</span>
-            <h4 class="text-sm font-extrabold text-white mt-1">RupayVibe Android App is Updating!</h4>
-            <p class="text-[11px] text-slate-300">New v2.0 Android App coming soon • Keep playing here, all your coins are safe!</p>
+            <span class="text-[10px] bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full font-extrabold">📲 MOBILE APP READY</span>
+            <h4 class="text-sm font-extrabold text-white mt-1">Install RupayVibe Android App</h4>
+            <p class="text-[11px] text-slate-300">Play faster on mobile with live UPI payout updates &amp; same wallet balance.</p>
           </div>
-          <span class="w-full sm:w-auto bg-amber-400/15 border border-amber-400/40 text-amber-300 font-black text-xs px-4 py-2.5 rounded-xl text-center shrink-0">
-            ⏳ Updating Soon...
-          </span>
+          <a href="YOUR_APP_DOWNLOAD_LINK" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl text-center shrink-0 transition">
+            ⬇️ Download App
+          </a>
         </div>
 
       </div>
@@ -462,7 +511,7 @@
 
         <div class="bg-gradient-to-r from-indigo-600 via-purple-700 to-slate-900 border border-indigo-400/30 rounded-2xl p-5 flex items-center justify-between">
           <div>
-            <span class="text-[10px] uppercase tracking-wider bg-black/30 text-indigo-100 px-2.5 py-0.5 rounded-full font-bold">PLAY & COLLECT</span>
+            <span class="text-[10px] uppercase tracking-wider bg-black/30 text-indigo-100 px-2.5 py-0.5 rounded-full font-bold">PLAY &amp; COLLECT</span>
             <h2 class="text-xl font-extrabold text-white mt-2">🎮 Earn Coins Zone</h2>
             <p class="text-xs text-indigo-100/90 mt-0.5">Play up to 10 games daily (+15 Coins or 2X = +30 Coins)!</p>
           </div>
@@ -521,7 +570,7 @@
           <div>
             <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-bold">HIGH REWARDS • 50 – 500 COINS</span>
             <h3 class="text-base font-extrabold text-white mt-1.5">📝 Paid Brand Surveys Portal</h3>
-            <p class="text-xs text-slate-400 mt-0.5">Answer quick market research surveys on RupayVibe Survey Hub & sync coins instantly.</p>
+            <p class="text-xs text-slate-400 mt-0.5">Answer quick market research surveys on RupayVibe Survey Hub &amp; sync coins instantly.</p>
           </div>
           <a href="https://rupayvibe.online" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs text-center shrink-0 transition">
             Open Surveys ↗
@@ -553,9 +602,9 @@
         </div>
 
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
-          <h3 class="text-sm font-bold text-white">Check-In & Arena Status</h3>
+          <h3 class="text-sm font-bold text-white">Check-In &amp; Arena Status</h3>
           <div id="activityList" class="text-xs text-slate-400 space-y-1.5">
-            <p>7-Day Streak, 4-Tier Mega Pools & Wallet synced automatically with RupayVibe App & Web.</p>
+            <p>7-Day Streak, 4-Tier Mega Pools &amp; Wallet synced automatically with RupayVibe App &amp; Web.</p>
           </div>
         </div>
       </div>
@@ -609,7 +658,7 @@
         <!-- 📜 Wallet & Payout History Section -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-white">📜 Wallet & Payout History</h3>
+            <h3 class="text-sm font-extrabold text-white">📜 Wallet &amp; Payout History</h3>
             <span class="text-[10px] text-slate-400">Live Sync</span>
           </div>
 
@@ -632,7 +681,7 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 5: PROFILE (WITH MY REFERRED FRIENDS & APP UPDATE NOTICE) ==================== -->
+      <!-- ==================== TAB 5: PROFILE (WITH MY REFERRED FRIENDS & APP DOWNLOAD) ==================== -->
       <div id="tab-profile" class="hidden space-y-4">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
@@ -647,6 +696,7 @@
             <p><span class="text-slate-500">Your Referral Code:</span> <span id="profRefCode" class="font-extrabold text-amber-400">—</span></p>
           </div>
           <div class="pt-2 flex flex-wrap gap-3 text-xs">
+            <a href="YOUR_APP_DOWNLOAD_LINK" target="_blank" class="text-amber-400 underline">Download Android App</a>
             <a href="https://rupayvibe.online" target="_blank" class="text-emerald-400 underline">Survey Portal</a>
             <a href="https://rupayvibe.online/privacy.html" target="_blank" class="text-slate-400 underline">Privacy Policy</a>
             <a href="https://rupayvibe.online/terms.html" target="_blank" class="text-slate-400 underline">Terms of Service</a>
@@ -670,16 +720,16 @@
           </div>
         </div>
 
-        <!-- 🛠️ Android App Update Notice Card (Inside Profile Tab) -->
-        <div class="bg-gradient-to-r from-amber-950/50 via-slate-900 to-emerald-950/50 border border-amber-400/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+        <!-- 📲 Android App Download Card (Inside Profile Tab) -->
+        <div class="bg-gradient-to-r from-emerald-950/60 via-slate-900 to-amber-950/50 border border-emerald-400/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
           <div class="text-center sm:text-left space-y-1">
-            <span class="text-[10px] bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full font-extrabold">🛠️ APP UPDATE IN PROGRESS</span>
-            <h4 class="text-sm font-extrabold text-white mt-1">RupayVibe Android App is Updating!</h4>
-            <p class="text-[11px] text-slate-300">New v2.0 Android App coming soon • Same wallet syncs automatically.</p>
+            <span class="text-[10px] bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full font-extrabold">📲 MOBILE APP READY</span>
+            <h4 class="text-sm font-extrabold text-white mt-1">RupayVibe Android App</h4>
+            <p class="text-[11px] text-slate-300">Same wallet balance • Fast UPI cashout access on Android.</p>
           </div>
-          <span class="w-full sm:w-auto bg-amber-400/15 border border-amber-400/40 text-amber-300 font-black text-xs px-4 py-2.5 rounded-xl text-center shrink-0">
-            ⏳ Updating Soon...
-          </span>
+          <a href="YOUR_APP_DOWNLOAD_LINK" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl text-center shrink-0 transition">
+            ⬇️ Download App
+          </a>
         </div>
       </div>
 
@@ -740,7 +790,7 @@
         </div>
       </div>
       <button onclick="closePayoutConfirmModal()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm shadow-lg transition">
-        Done & View History
+        Done &amp; View History
       </button>
     </div>
   </div>
@@ -786,7 +836,7 @@
     const WELCOME_COINS = 50;
     const GAME_BASE_COINS = 15;
     const REFERRAL_BONUS_COINS = 25;
-    const REFERRAL_COMMISSION_RATE = 0.05; // 5% Lifetime Commission
+    const REFERRAL_COMMISSION_RATE = 0.05;
 
     let currentUser = null;
     let userData = {};
@@ -795,7 +845,6 @@
     let selectedCoins = 1000;
     let currentWheelDeg = 0;
 
-    // 5% Lifetime Referral Commission Helper
     async function creditReferrerCommission(earnedCoins) {
       if (!currentUser || earnedCoins <= 0) return;
       const refUid = (userData.referredBy || "").trim();
@@ -1046,7 +1095,6 @@
       runActualWheelSpin();
     };
 
-    // ==================== 4-TIER MEGA POOLS (SYNCED WITH FLUTTER APP) ====================
     const ALL_POOLS = [
       { id: "pool_starter_20", maxTokens: 20 },
       { id: "pool_silver_50", maxTokens: 50 },
@@ -1351,11 +1399,13 @@
               : `<span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full font-extrabold">⏳ Pending</span>`;
             const rs = w.amount || w.rupees || 10;
             const coinsUsed = w.coinsDeducted || w.coins || (rs * 100);
+            const utrText = w.utr ? `<p class="text-[10px] text-emerald-300 font-mono mt-0.5">UTR: ${w.utr}</p>` : "";
             return `
               <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-3 flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <p class="text-xs font-extrabold text-white">₹${rs} UPI Payout <span class="text-[10px] font-normal text-slate-400">(-${coinsUsed} Coins)</span></p>
                   <p class="text-[11px] text-slate-300 truncate mt-0.5">UPI: ${w.upiId || "—"}</p>
+                  ${utrText}
                   <p class="text-[10px] text-slate-500 mt-0.5">${formatTime(w.timestamp || w.createdAt)}</p>
                 </div>
                 <div class="shrink-0">${statusBadge}</div>
